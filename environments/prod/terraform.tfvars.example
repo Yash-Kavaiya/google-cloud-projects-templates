@@ -1,0 +1,101 @@
+# Production Environment Configuration
+# Copy this file to terraform.tfvars and update with your values
+# IMPORTANT: Never commit sensitive values to version control
+
+project_id = "your-gcp-project-id"
+location   = "us-central1"
+
+# Agent configuration
+# agent_name = "my-production-agent"
+description           = "Production Dialogflow CX Agent for customer support"
+default_language_code = "en"
+supported_language_codes = ["es", "fr", "de", "pt"]
+time_zone = "America/New_York"
+
+# Metadata for cost tracking
+team_name   = "customer-support"
+cost_center = "CS-001"
+
+# Feature flags
+enable_spell_correction        = true
+enable_speech_adaptation       = true  # Enable for voice channels
+enable_answer_feedback         = false # Disable feedback collection in prod
+enable_consent_based_redaction = true  # GDPR compliance
+enable_dtmf                    = false
+enable_continuous_test         = true
+
+# Security settings (REQUIRED for production)
+# Create security settings in Dialogflow Console first
+# security_settings_id = "projects/your-project/locations/us-central1/securitySettings/your-security-settings"
+
+# Audio export for compliance (optional)
+# audio_export_bucket = "your-audio-export-bucket"
+
+# Webhook configuration
+primary_webhook_uri  = "https://your-backend.example.com/dialogflow/webhook"
+fallback_webhook_uri = "https://your-backup-backend.example.com/dialogflow/webhook"
+webhook_timeout      = "10s"
+webhook_type         = "STANDARD"
+
+# Webhook authentication (choose one)
+# Option 1: OAuth
+# webhook_oauth_config = {
+#   client_id      = "your-oauth-client-id"
+#   client_secret  = "your-oauth-client-secret"  # Use Secret Manager in production
+#   token_endpoint = "https://oauth.example.com/token"
+#   scopes         = ["https://www.example.com/dialogflow"]
+# }
+
+# Option 2: GCP Service Agent Auth (for GCP-to-GCP)
+use_service_agent_auth = true
+
+# Custom webhook headers
+webhook_custom_headers = {
+  "X-API-Version" = "v1"
+}
+
+# Service account
+# service_account_id = "dialogflow-cx-prod"
+
+# IAM members (use groups for production)
+dialogflow_admin_members = [
+  # "group:dialogflow-admins@example.com"
+]
+
+dialogflow_client_members = [
+  # "serviceAccount:production-app@my-project.iam.gserviceaccount.com"
+]
+
+dialogflow_reader_members = [
+  # "group:support-team@example.com"
+]
+
+# Flow versions to deploy (REQUIRED for production)
+# Deploy specific tested versions, not draft
+flow_versions = [
+  # { version = "projects/your-project/locations/us-central1/agents/your-agent/flows/00000000-0000-0000-0000-000000000000/versions/1" }
+]
+
+# Production test cases
+test_cases = [
+  # {
+  #   display_name = "Production Smoke Test"
+  #   tags         = ["production", "smoke-test", "critical"]
+  #   notes        = "Critical path test for production monitoring"
+  # }
+]
+
+# Monitoring
+enable_monitoring      = true
+notification_channels  = [
+  # "projects/your-project/notificationChannels/your-channel-id"
+]
+error_threshold       = 5   # Alert if > 5 errors per minute
+latency_threshold_ms  = 3000 # Alert if P99 latency > 3 seconds
+
+# Audit logging (recommended for compliance)
+# audit_log_bucket = "your-audit-logs-bucket"
+
+# BigQuery analytics
+enable_bigquery_export         = true
+bigquery_table_expiration_days = 365

@@ -1,0 +1,32 @@
+# Development Environment Configuration
+# Copy this file to terraform.tfvars and update with your values
+
+project_id = "your-gcp-project-id"
+location   = "us-central1"
+
+# Optional: Custom agent name
+# agent_name = "my-custom-agent-dev"
+
+# Language settings
+default_language_code    = "en"
+supported_language_codes = ["es", "fr"]
+
+# Time zone
+time_zone = "America/New_York"
+
+# Speech features (enable for voice-enabled agents)
+enable_speech_adaptation = false
+
+# IAM members (format: "user:email@domain.com" or "serviceAccount:sa@project.iam.gserviceaccount.com")
+dialogflow_admin_members = [
+  # "user:admin@example.com",
+  # "group:developers@example.com"
+]
+
+dialogflow_client_members = [
+  # "serviceAccount:my-app@my-project.iam.gserviceaccount.com"
+]
+
+dialogflow_reader_members = [
+  # "user:viewer@example.com"
+]
