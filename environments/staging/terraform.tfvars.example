@@ -1,0 +1,56 @@
+# Staging Environment Configuration
+# Copy this file to terraform.tfvars and update with your values
+
+project_id = "your-gcp-project-id"
+location   = "us-central1"
+
+# Optional: Custom agent name
+# agent_name = "my-custom-agent-staging"
+
+# Language settings
+default_language_code    = "en"
+supported_language_codes = ["es", "fr", "de"]
+
+# Time zone
+time_zone = "America/New_York"
+
+# Feature flags - staging should mirror production
+enable_spell_correction        = true
+enable_speech_adaptation       = false
+enable_answer_feedback         = true
+enable_advanced_settings       = true
+enable_consent_based_redaction = false
+enable_dtmf                    = false
+enable_continuous_test         = true
+
+# Security settings (optional)
+# security_settings_id = "projects/your-project/locations/us-central1/securitySettings/your-security-settings"
+
+# Webhook configuration
+webhook_uri     = "https://your-staging-backend.example.com/dialogflow/webhook"
+webhook_timeout = "10s"
+
+# IAM members
+dialogflow_admin_members = [
+  # "user:admin@example.com"
+]
+
+dialogflow_client_members = [
+  # "serviceAccount:staging-app@my-project.iam.gserviceaccount.com"
+]
+
+dialogflow_reader_members = [
+  # "group:qa-team@example.com"
+]
+
+# Flow versions to deploy (empty for draft)
+flow_versions = []
+
+# Additional test cases
+test_cases = [
+  # {
+  #   display_name = "Custom Test"
+  #   tags         = ["custom", "staging"]
+  #   notes        = "Custom test case for staging"
+  # }
+]
